@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>산과 메밀 목공방</title>
+<meta name="description" content="다양한 모습, 각자의 속도, 함께 어우러짐.제작가구·집수리·목공교육, 산과 메밀 목공방.">
+<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+<style>
+  /* 강원교육모두 Light — 모든 굵기에 같은 Light 글꼴을 씀 (가짜 굵게 방지) */
+  @font-face {
+    font-family: "GangwonEduAll";
+    src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/GangwonEdu_OTFLightA.woff") format("woff");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    --night: #12100d;
+    --ink: #f5efe4;
+    --ink-dim: rgba(245, 239, 228, .74);
+    --ink-faint: rgba(245, 239, 228, .46);
+    --paper: #f2ebdf;
+    --paper-2: #e8dfcf;
+    --wood: #8b5a34;
+    --wood-deep: #5e3a1f;
+    --text: #2b2118;
+    --text-dim: #6b5b4b;
+    --serif: "GangwonEduAll", "Malgun Gothic", sans-serif;
+    --sans: "GangwonEduAll", "Malgun Gothic", sans-serif;
+  }
+  body, body * { font-synthesis: none; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--night); color: var(--ink); font-family: var(--sans); font-weight: 300; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); }
+
+  /* ---------- 내비 ---------- */
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: flex-end; align-items: center; padding: 22px clamp(20px, 4vw, 56px); transition: background .4s, padding .4s, color .4s; }
+  .nav.solid { background: rgba(18, 16, 13, .8); backdrop-filter: blur(12px); padding-block: 14px; }
+  .brand { font-family: var(--serif); font-weight: 700; font-size: 17px; letter-spacing: .12em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .brand i { width: 22px; height: 22px; display: inline-block; border: 1.5px solid currentColor; border-radius: 50%; position: relative; }
+  .brand i::after { content: ""; position: absolute; inset: 4px; border: 1px solid currentColor; border-radius: 50%; opacity: .6; }
+  .nav ul { display: flex; gap: clamp(14px, 2.4vw, 32px); list-style: none; }
+  .nav ul a { font-size: 13px; letter-spacing: .08em; text-decoration: none; color: var(--ink-dim); transition: color .2s; }
+  .nav ul a:hover, .nav ul a.on { color: var(--ink); }
+  @media (max-width: 760px) { .nav ul { display: none; } }
+
+  /* ---------- 첫 화면 ---------- */
+  .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; display: grid; place-items: center; text-align: center; }
+  .hero .bg { position: absolute; inset: -6% 0 0 0; background-size: cover; background-position: center 60%; transform: scale(1.08); animation: breathe 24s ease-in-out infinite alternate; }
+  @keyframes breathe { to { transform: scale(1); } }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,16,13,.45) 0%, rgba(18,16,13,.1) 42%, rgba(18,16,13,.9) 100%); }
+  .hero-text { position: relative; z-index: 2; padding: 0 24px; }
+  .eyebrow { font-size: 12px; letter-spacing: .48em; color: var(--ink-dim); margin-bottom: 22px; }
+  .hero h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(52px, 10vw, 140px); line-height: 1.05; letter-spacing: .08em; text-shadow: 0 8px 40px rgba(0,0,0,.35); }
+  .hero h1 small { display: block; font-size: .32em; font-weight: 500; letter-spacing: .5em; margin-top: 14px; color: var(--ink-dim); }
+  .hero .motto { margin-top: 16px; font-family: var(--serif); font-size: clamp(16px, 2vw, 21px); color: var(--ink-dim); }
+  .hero .virtues { margin-top: 16px; font-family: var(--serif); font-weight: 500; font-size: clamp(15px, 1.6vw, 18px); letter-spacing: .5em; color: var(--ink); }
+  .scroll-cue { position: absolute; bottom: 30px; left: 50%; z-index: 2; width: 1px; height: 54px; background: linear-gradient(var(--ink), transparent); animation: cue 2.2s ease-in-out infinite; }
+  @keyframes cue { 0% { transform: translateX(-50%) scaleY(0); transform-origin: top; } 50% { transform: translateX(-50%) scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: translateX(-50%) scaleY(0); transform-origin: bottom; } }
+
+  /* ---------- 종이(밝은) 구역 ---------- */
+  .paper { background: var(--paper); color: var(--text); }
+  .paper-2 { background: var(--paper-2); color: var(--text); }
+  .kicker { font-size: 12px; letter-spacing: .38em; color: var(--wood); font-weight: 500; }
+  .sec-title { font-family: var(--serif); font-weight: 700; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.3; margin: 14px 0 0; }
+  section.block { padding: clamp(90px, 12vw, 160px) 0; }
+
+  /* 이름 이야기 */
+  .names { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); margin-top: 64px; }
+  @media (max-width: 760px) { .names { grid-template-columns: 1fr; } }
+  .name-card { position: relative; padding: 44px 40px 40px; background: #fbf7f0; border: 1px solid rgba(94,58,31,.14); border-radius: 3px; overflow: hidden; }
+  .name-card .big { font-family: var(--serif); font-weight: 900; font-size: 44px; line-height: 1; color: var(--wood-deep); }
+  .name-card .big .real { font-size: 22px; margin-left: 6px; color: var(--text-dim); }
+  .name-card .role { margin-top: 10px; font-size: 13px; letter-spacing: .14em; color: var(--wood); font-weight: 500; }
+  .name-card p { margin-top: 22px; color: var(--text-dim); font-size: 16px; }
+  .name-card .ghost { position: absolute; right: -18px; bottom: -40px; font-family: var(--serif); font-weight: 900; font-size: 220px; line-height: 1; color: rgba(139,90,52,.06); pointer-events: none; }
+  .philosophy { margin-top: 80px; text-align: center; font-family: var(--serif); font-size: clamp(22px, 2.8vw, 34px); line-height: 1.7; color: var(--wood-deep); }
+  .philosophy span { display: block; margin-top: 12px; font-family: var(--sans); font-size: 13px; letter-spacing: .2em; color: var(--text-dim); }
+
+  /* ---------- 인터뷰 ---------- */
+  .interview-intro { max-width: 720px; }
+  .interview-intro p { margin-top: 22px; color: var(--text-dim); font-size: 16px; }
+  .chapter { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(30px, 6vw, 90px); margin-top: clamp(80px, 10vw, 130px); }
+  @media (max-width: 900px) { .chapter { grid-template-columns: 1fr; } }
+  .chapter-head { position: sticky; top: 100px; align-self: start; }
+  @media (max-width: 900px) { .chapter-head { position: static; } }
+  .chapter-num { font-family: var(--serif); font-weight: 900; font-size: 92px; line-height: 1; color: rgba(139,90,52,.22); }
+  .chapter-head h3 { font-family: var(--serif); font-weight: 700; font-size: 30px; margin-top: 6px; }
+  .chapter-head .sub { font-size: 14px; color: var(--text-dim); margin-top: 6px; }
+  .chapter-head figure { margin-top: 28px; }
+  .chapter-head figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+  .chapter-head figcaption { font-size: 11px; color: var(--text-dim); margin-top: 8px; opacity: .8; }
+  .qa { max-width: 720px; }
+  .qa dt { font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--wood-deep); padding-left: 22px; position: relative; }
+  .qa dt::before { content: "Q"; position: absolute; left: 0; top: 0; color: var(--wood); font-size: 14px; }
+  .qa dd { margin: 12px 0 44px; font-size: 17px; line-height: 1.95; color: var(--text); }
+  .qa dd + dt { margin-top: 0; }
+  .pull { margin: 8px 0 52px; padding: 30px 0 30px 28px; border-left: 3px solid var(--wood); font-family: var(--serif); font-size: clamp(21px, 2.3vw, 27px); line-height: 1.6; color: var(--wood-deep); }
+
+  /* ---------- 풍경 띠 (인터뷰 사이) ---------- */
+  .strip { position: relative; height: 70svh; min-height: 420px; overflow: hidden; }
+  .strip .bg { position: absolute; inset: -12% 0; background-size: cover; background-position: center; will-change: transform; }
+  .strip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18,16,13,.82) 0%, rgba(18,16,13,0) 55%); }
+  .strip .cap { position: absolute; z-index: 2; left: clamp(20px, 6vw, 96px); bottom: clamp(36px, 7vh, 70px); max-width: 640px; }
+  .strip .cap .tag { display: inline-block; font-size: 11px; letter-spacing: .3em; padding: 5px 12px; border: 1px solid var(--ink-faint); border-radius: 30px; color: var(--ink-dim); }
+  .strip .cap h4 { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 4.6vw, 56px); margin-top: 14px; line-height: 1.2; }
+  .strip .cap p { font-family: var(--serif); font-size: clamp(15px, 1.6vw, 19px); color: var(--ink-dim); margin-top: 10px; }
+  .credit-chip { position: absolute; z-index: 2; right: 18px; bottom: 14px; font-size: 11px; color: var(--ink-faint); text-decoration: none; }
+  .credit-chip:hover { color: var(--ink); }
+
+  /* ---------- 작품 ---------- */
+  .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px); margin-top: 60px; }
+  @media (max-width: 900px) { .works { grid-template-columns: 1fr; } }
+  .work .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; background: #3b2a1c center / cover; }
+  .work .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .work:hover .frame img { transform: scale(1.04); }
+  .work .placeholder { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; background: linear-gradient(rgba(40,26,14,.45), rgba(40,26,14,.65)); color: var(--ink); }
+  .work .placeholder b { display: block; font-family: var(--serif); font-size: 44px; font-weight: 900; letter-spacing: .06em; }
+  .work .placeholder small { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .24em; color: var(--ink-dim); }
+  .work.has-photo .placeholder { display: none; }
+  .work .no { margin-top: 18px; font-size: 12px; letter-spacing: .3em; color: var(--wood); font-weight: 500; }
+  .work h3 { font-family: var(--serif); font-weight: 700; font-size: 24px; margin-top: 4px; }
+  .work p { margin-top: 8px; color: var(--text-dim); font-size: 15px; }
+
+  /* ---------- 하는 일 ---------- */
+  .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgba(94,58,31,.18); border: 1px solid rgba(94,58,31,.18); margin-top: 60px; }
+  @media (max-width: 900px) { .services { grid-template-columns: 1fr; } }
+  .service { background: var(--paper); padding: 44px 36px 48px; }
+  .service .ico { width: 44px; height: 44px; color: var(--wood); }
+  .service h3 { font-family: var(--serif); font-weight: 700; font-size: 24px; margin-top: 22px; }
+  .service p { margin-top: 12px; color: var(--text-dim); font-size: 15px; }
+
+  /* ---------- 공방 사진 띠 ---------- */
+  .shop-band { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; }
+  .shop-band figure { position: relative; overflow: hidden; height: clamp(240px, 26vw, 400px); }
+  .shop-band img { width: 100%; height: 100%; object-fit: cover; }
+  .shop-band figcaption { position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: rgba(255,255,255,.75); text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  @media (max-width: 760px) { .shop-band { grid-template-columns: 1fr; } .shop-band figure { height: 62vw; } }
+
+  /* ---------- 풍경 (다섯 곳) ---------- */
+  .scenes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 56px; }
+  .scene { position: relative; overflow: hidden; border-radius: 2px; aspect-ratio: 4 / 5; grid-column: span 2; }
+  .scene.wide { grid-column: span 3; aspect-ratio: 16 / 10; }
+  @media (max-width: 900px) { .scenes { grid-template-columns: 1fr; } .scene, .scene.wide { grid-column: auto; aspect-ratio: 16 / 11; } }
+  .scene img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .scene:hover img { transform: scale(1.05); }
+  .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18,16,13,.85) 0%, rgba(18,16,13,0) 55%); }
+  .scene .txt { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 20px; }
+  .scene .txt .tag { font-size: 10px; letter-spacing: .26em; color: #f3d9b0; }
+  .scene .txt h4 { font-family: var(--serif); font-weight: 700; font-size: 28px; line-height: 1.25; margin-top: 4px; }
+  .scene .txt p { font-size: 13px; color: var(--ink-dim); margin-top: 4px; }
+  .scene .credit { position: absolute; z-index: 2; top: 10px; right: 12px; font-size: 10px; color: rgba(255,255,255,.6); text-decoration: none; }
+
+  /* ---------- 연락 ---------- */
+  .contact { text-align: center; }
+  .contact .virtues { font-family: var(--serif); font-size: clamp(28px, 4.2vw, 52px); line-height: 1.5; letter-spacing: .04em; color: var(--ink); }
+  .qa mark { background: linear-gradient(transparent 60%, rgba(139,90,52,.24) 60%); color: var(--wood-deep); font-size: 1.1em; padding: 0 2px; }
+  .contact .lead { margin-top: 18px; font-family: var(--serif); color: var(--ink-dim); font-size: clamp(16px, 1.8vw, 20px); }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 64px; text-align: left; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+  .c-item { display: block; padding: 30px 30px 32px; border: 1px solid rgba(245,239,228,.16); border-radius: 3px; text-decoration: none; transition: border-color .25s, background .25s; }
+  a.c-item:hover { border-color: rgba(245,239,228,.5); background: rgba(245,239,228,.04); }
+  .c-item .lbl { font-size: 11px; letter-spacing: .3em; color: var(--ink-faint); }
+  .c-item .val { font-family: var(--serif); font-weight: 500; font-size: 21px; margin-top: 10px; word-break: break-all; }
+  .c-item .hint { font-size: 13px; color: var(--ink-faint); margin-top: 6px; }
+
+  footer { padding: 48px clamp(20px, 6vw, 96px) 64px; border-top: 1px solid rgba(245,239,228,.1); font-size: 12px; color: var(--ink-faint); }
+  footer .who { font-family: var(--serif); font-size: 14px; color: var(--ink-dim); margin-bottom: 30px; }
+  footer h4 { font-size: 11px; letter-spacing: .3em; font-weight: 500; margin-bottom: 14px; color: var(--ink-dim); }
+  footer ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 4px 32px; }
+  footer a { text-decoration: none; border-bottom: 1px solid rgba(245,239,228,.2); }
+  footer a:hover { color: var(--ink); }
+
+  /* ---------- 나타나기 ---------- */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .hero .bg, .scroll-cue { animation: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <ul>
+    <li><a href="#about">산과 메밀</a></li>
+    <li><a href="#story">이야기</a></li>
+    <li><a href="#works">작품</a></li>
+    <li><a href="#services">하는 일</a></li>
+    <li><a href="#scenes">풍경</a></li>
+    <li><a href="#contact">연락</a></li>
+  </ul>
+</nav>
+
+<!-- ================= 첫 화면 ================= -->
+<header class="hero" id="top">
+  <div class="bg" style="background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Hallasan_Sunrise_01.jpg/1920px-Hallasan_Sunrise_01.jpg')" role="img" aria-label="한라산 정상에서 바라본 운해 위의 일출"></div>
+  <div class="hero-text">
+    <div class="eyebrow">SAN &amp; MEMIL WOODWORKS</div>
+    <h1>산과 메밀<small>목 공 방</small></h1>
+    <p class="motto">다양한 모습, 각자의 속도, 함께 어우러짐</p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</header>
+
+<main>
+
+  <!-- ================= 산과 메밀 ================= -->
+  <section class="block paper" id="about">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">ABOUT</div>
+        <h2 class="sec-title">산과 메밀은<br>두 사람의 이름입니다</h2>
+      </div>
+      <div class="names">
+        <article class="name-card reveal">
+          <div class="big">산<span class="real">(박동녘)</span></div>
+          <div class="role">목수 · 제작과 수리, 목공 교육</div>
+          <p>자연과 산을 좋아합니다. 죽어 있는 것이 아니라 늘 깨어 있기 위해, 살아 있다는 뜻(living)을 담아 '산'이라는 이름을 골랐습니다.</p>
+          <span class="ghost" aria-hidden="true">山</span>
+        </article>
+        <article class="name-card reveal">
+          <div class="big">메밀<span class="real">(김성민)</span></div>
+          <div class="role">총괄 · 소통과 홍보, 온라인 주문</div>
+          <p>바다를 좋아합니다. 파도가 부서질 때 햇빛에 반짝이는 모습이 하얀 메밀꽃 같아서 '메밀'이 되었습니다. 공방의 얼굴로 사람들을 맞이하고 이야기를 나눕니다.</p>
+          <span class="ghost" aria-hidden="true">花</span>
+        </article>
+      </div>
+      <p class="philosophy reveal">"각자의 모습처럼, 각자의 속도로,<br>함께 어우러지는 곳"<span>산과 메밀 목공방이 나무를 대하는 마음</span></p>
+    </div>
+  </section>
+
+  <!-- ================= 공방 사진 띠 ================= -->
+  <div class="shop-band" aria-label="목공 작업 장면">
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Finished_dovetail.jpg/1280px-Finished_dovetail.jpg" alt="깔끔하게 맞춰진 주먹장 짜임"><figcaption>사진 Emhoo · CC BY-SA 3.0</figcaption></figure>
+    <figure style="background:#f4f3f1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Adolf_Loos%2C_%C5%BEidle%2C_1904.jpg/1280px-Adolf_Loos%2C_%C5%BEidle%2C_1904.jpg" alt="흰 배경 앞의 아담한 원목 의자" style="object-fit:contain"><figcaption>사진 Moravská galerie · CC BY-SA 4.0</figcaption></figure>
+    <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Graminho_Marking_gauger.jpg/1280px-Graminho_Marking_gauger.jpg" alt="흰 바탕 위의 나무 그무개"><figcaption>사진 Conrado Secassi · CC BY-SA 4.0</figcaption></figure>
+  </div>
+
+  <!-- ================= 인터뷰 ================= -->
+  <section class="block paper-2" id="story">
+    <div class="wrap">
+      <div class="interview-intro reveal">
+        <div class="kicker">INTERVIEW</div>
+        <h2 class="sec-title">늦게, 서툴게,<br>그래도 정성스럽게</h2>
+        <p>발달장애인들과 함께 농사를 짓던 사람이 나무를 깎기 시작했습니다. 산과 메밀 목공방의 목수 '산'과 세 번에 걸쳐 나눈 이야기입니다.</p>
+      </div>
+
+      <!-- 1회차 -->
+      <div class="chapter">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">01</div>
+          <h3>시작</h3>
+          <div class="sub">밭에서 공방으로</div>
+        </div>
+        <dl class="qa reveal">
+          <dt>목수가 되기 전에는 어떤 일을 하셨나요?</dt>
+          <dd>발달장애인들과 함께 농사짓는 일을 했어요. 흙을 만지고, 함께 심고, 함께 거두는 일이었죠.</dd>
+          <dt>나무를 다루게 된 계기가 궁금합니다.</dt>
+          <dd>결혼하고 두 달 동안 신혼여행을 다녀와야 해서 하던 일을 그만둬야 했어요. 돌아와서, 평소에 관심 있던 목공을 제대로 해 보고 싶어서 바오밥목공학원에 다니기 시작했습니다.</dd>
+          <dt>처음 만든 가구를 기억하세요?</dt>
+          <dd>다목적랙이었어요. 수강생이 스무 명이었는데 저 혼자 너무 늦게 끝나서 눈치가 좀 보였죠. 톱질도 끌질도 서툴러서 나무가 많이 뜯기고 틈도 생겼어요. <mark>그래도 아내가 그 가구를 보더니 참 좋아했어요.</mark></dd>
+          <dt>지금은 어디쯤 와 있다고 생각하세요?</dt>
+          <dd>이제 막 시작했어요. 앞으로 목공에 관심 있는 사람들, 집수리가 필요한 사람들, 가구가 필요한 사람들에게 도움을 줄 수 있는 산과 메밀 목공방이 되고 싶습니다.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 풍경 띠: 알라쿨 패스 -->
+  <div class="strip">
+    <div class="bg" data-parallax style="background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ala-K%C3%B6l.jpg/1920px-Ala-K%C3%B6l.jpg')" role="img" aria-label="알라쿨 고개에서 내려다본 청록색 알라쿨 호수"></div>
+    <div class="cap reveal">
+      <span class="tag">신혼여행 · 키르기스스탄</span>
+      <h4>알라쿨 패스</h4>
+      <p>2박 3일을 걸어 넘은 고개. 내려올 때는 말을 탔다.</p>
+    </div>
+    <a class="credit-chip" href="https://commons.wikimedia.org/wiki/File:Ala-K%C3%B6l.jpg" target="_blank" rel="noopener">사진 Ondřej Žváček · CC BY 2.5</a>
+  </div>
+
+  <section class="block paper-2" style="padding-top:clamp(70px,9vw,120px)">
+    <div class="wrap">
+      <!-- 2회차 -->
+      <div class="chapter" style="margin-top:0">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">02</div>
+          <h3>손과 나무</h3>
+          <div class="sub">각자의 속도로</div>
+        </div>
+        <dl class="qa reveal">
+          <dt>'산과 메밀'이라는 이름은 어떻게 지었나요?</dt>
+          <dd>저와 아내의 별칭이에요. 저는 자연을, 산을 좋아해요. 그리고 죽어 있는 게 아니라 깨어 있고 싶어서, 살아 있다는 뜻으로 '산'을 골랐어요. 아내는 바다를 좋아하는데, 파도가 부서질 때 햇빛에 반짝이는 게 메밀꽃 같다고 해서 '메밀'이 됐습니다.</dd>
+          <dt>신혼여행에서 가장 기억에 남는 장면은요?</dt>
+          <dd>키르기스스탄의 알라쿨 패스를 2박 3일 동안 올랐던 일이요. 정말 잊지 못할 추억이에요. 내려올 때 고산병 증세가 와서 고생했는데, 하산은 말을 타고 했어요. 이식쿨 호수에서는 둘이 카약을 탔고요.</dd>
+          <dt>농사짓던 시간이 지금의 목공에 남긴 것이 있나요?</dt>
+          <dd>모두 다른 모양으로 살아가고, 각자의 속도가 다 다르지만, 함께 어우러져 살아간다는 것, 사람도 그렇고, 나무도 그런 것 같아요.</dd>
+          <dt>가구를 만들 때 가장 중요하게 여기는 것은요?</dt>
+          <dd><mark>정성과 노력과 아름다움</mark>이요. 가구를 만들 때 제일 중요하게 여기는 세 가지예요.</dd>
+          <dt>좋아하는 나무가 있으세요?</dt>
+          <dd>딱히 없어요. 모든 나무가 좋아요.</dd>
+          <dt>작업하면서 가장 좋은 순간과 힘든 순간은 언제인가요?</dt>
+          <dd>하나둘씩 가구가 깔끔하게 완성되어 갈 때가 참 좋아요. 힘든 건 작업이 깔끔하게 되지 않고 나무가 뜯기거나 파일 때예요.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 풍경 띠: 이식쿨 호수 -->
+  <div class="strip">
+    <div class="bg" data-parallax style="background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Issyk_Kul_Lake%2C_Issyk_Kul_region%2C_Kyrgyzstan.jpg/1920px-Issyk_Kul_Lake%2C_Issyk_Kul_region%2C_Kyrgyzstan.jpg')" role="img" aria-label="산맥 아래 펼쳐진 이식쿨 호수"></div>
+    <div class="cap reveal">
+      <span class="tag">신혼여행 · 키르기스스탄</span>
+      <h4>이식쿨 호수</h4>
+      <p>설산에 둘러싸인 호수 위에서, 둘이 카약을 저었다.</p>
+    </div>
+    <a class="credit-chip" href="https://commons.wikimedia.org/wiki/File:Issyk_Kul_Lake,_Issyk_Kul_region,_Kyrgyzstan.jpg" target="_blank" rel="noopener">사진 Vilya Shoni · CC BY-SA 4.0</a>
+  </div>
+
+  <section class="block paper-2" style="padding-top:clamp(70px,9vw,120px)">
+    <div class="wrap">
+      <!-- 3회차 -->
+      <div class="chapter" style="margin-top:0">
+        <div class="chapter-head reveal">
+          <div class="chapter-num">03</div>
+          <h3>작품과 앞으로</h3>
+          <div class="sub">함께 어우러져</div>
+        </div>
+        <dl class="qa reveal">
+          <dt>지금까지 어떤 가구를 만들었나요?</dt>
+          <dd>다목적랙, 전통서안, 스툴이요. 하나하나 정성을 들였어요.</dd>
+          <dt>사람들이 산과 메밀에 무엇을 부탁할 수 있나요?</dt>
+          <dd>제작 가구, 집수리, 목공 교육이요. 필요한 게 있으면 편하게 연락 주세요.</dd>
+          <dt>메밀은 공방에서 어떤 역할을 하나요?</dt>
+          <dd>아주 중요한 역할을 해요. 공방 홈페이지를 꾸미고, 사람들을 응대하고, 홍보하고 소통해요. 온라인 주문까지, 메밀이 총괄이에요.</dd>
+          <dt>5년 뒤 산과 메밀 목공방은 어떤 모습이었으면 하나요?</dt>
+          <dd>열심히, 함께 자연 속에서 살아가면서 목공방을 하고 싶어요. 지역사회와 소통하고, 도움이 필요한 사람들에게 도움을 주면서요.</dd>
+          <dt>홈페이지에 찾아온 분들께 한마디 해 주세요.</dt>
+          <dd>이곳에 방문하신 모든 분들에게 평안이 함께하길 바랍니다.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 작품 ================= -->
+  <section class="block paper" id="works">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">WORKS</div>
+        <h2 class="sec-title">손으로 만든 가구</h2>
+      </div>
+      <div class="works">
+        <article class="work reveal" data-photo="works/rack.jpg">
+          <div class="frame"><div class="placeholder"><div><b>다목적랙</b><small>작품 사진 준비 중</small></div></div></div>
+          <div class="no">NO. 01</div>
+          <h3>다목적랙</h3>
+          <p>처음 만든 가구. 스무 명 중 가장 늦게 끝났고 틈도 생겼지만, 아내가 참 좋아했던 랙.</p>
+        </article>
+        <article class="work reveal" data-photo="works/seoan.jpg">
+          <div class="frame"><div class="placeholder"><div><b>전통서안</b><small>작품 사진 준비 중</small></div></div></div>
+          <div class="no">NO. 02</div>
+          <h3>전통서안</h3>
+          <p>책을 펴고 글을 읽던 옛 좌식 책상, 서안을 지금의 손으로 다시 지었습니다.</p>
+        </article>
+        <article class="work reveal" data-photo="works/stool.jpg">
+          <div class="frame"><div class="placeholder"><div><b>스툴</b><small>작품 사진 준비 중</small></div></div></div>
+          <div class="no">NO. 03</div>
+          <h3>스툴</h3>
+          <p>어디에 두어도 어울리는 작은 의자. 매일 앉는 가구일수록 정성을 들입니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 하는 일 ================= -->
+  <section class="block paper-2" id="services">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">SERVICES</div>
+        <h2 class="sec-title">이런 일을 함께합니다</h2>
+      </div>
+      <div class="services reveal">
+        <div class="service">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="12" width="32" height="6" rx="1"/><path d="M12 18v20M36 18v20M12 28h24"/></svg>
+          <h3>제작 가구</h3>
+          <p>사는 공간과 쓰는 사람에게 맞춰 하나씩 만듭니다. 책상, 선반, 의자, 서안처럼 오래 곁에 둘 가구를 정성과 노력으로 짓습니다.</p>
+        </div>
+        <div class="service">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 22 24 9l16 13"/><path d="M12 19v20h24V19"/><path d="M21 39V28h6v11"/></svg>
+          <h3>집수리</h3>
+          <p>삐걱이는 문, 망가진 선반, 손볼 곳이 생긴 집. 도움이 필요한 곳에 찾아가 고칩니다.</p>
+        </div>
+        <div class="service">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 34 30 14l4 4-20 20H10z"/><path d="M27 17l4 4"/><path d="M34 10l4 4"/></svg>
+          <h3>목공 교육</h3>
+          <p>처음에는 누구나 늦고 서툽니다. 각자의 속도로, 함께 나무를 만지며 배우는 시간을 엽니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 풍경 ================= -->
+  <section class="block" id="scenes" style="background:var(--night)">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker" style="color:#d9b483">LANDSCAPES</div>
+        <h2 class="sec-title">우리가 사랑하는 풍경</h2>
+        <p style="margin-top:18px;color:var(--ink-dim);max-width:640px">나무가 자라는 곳, 걸어서 오른 곳. 공방 일을 하다 숨을 고를 때 떠올리는 다섯 곳입니다.</p>
+      </div>
+      <div class="scenes">
+        <a class="scene reveal" href="https://commons.wikimedia.org/wiki/File:Dinosaur_Ridge_of_Seoraksan.jpg" target="_blank" rel="noopener">
+          <img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Dinosaur_Ridge_of_Seoraksan.jpg/960px-Dinosaur_Ridge_of_Seoraksan.jpg" alt="해 질 녘 설악산 공룡능선">
+          <span class="credit">Taewangkorea · CC BY-SA 4.0</span>
+          <div class="txt"><div class="tag">한국의 산 · 강원</div><h4>설악산</h4><p>대청봉 1,708m</p></div>
+        </a>
+        <a class="scene reveal" href="https://commons.wikimedia.org/wiki/File:0426_-_Nordkorea_2015_-_Kumgang_Gebirge_-_Kuryong_Fasserfall_(22961682305).jpg" target="_blank" rel="noopener">
+          <img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/0426_-_Nordkorea_2015_-_Kumgang_Gebirge_-_Kuryong_Fasserfall_%2822961682305%29.jpg/960px-0426_-_Nordkorea_2015_-_Kumgang_Gebirge_-_Kuryong_Fasserfall_%2822961682305%29.jpg" alt="금강산 화강암 봉우리">
+          <span class="credit">Uwe Brodrecht · CC BY-SA 2.0</span>
+          <div class="txt"><div class="tag">한국의 산 · 강원 북부</div><h4>금강산</h4><p>비로봉 1,638m</p></div>
+        </a>
+        <a class="scene reveal" href="https://commons.wikimedia.org/wiki/File:KOCIS_Halla_Mountain_in_Jeju-do_(6387785543).jpg" target="_blank" rel="noopener">
+          <img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/KOCIS_Halla_Mountain_in_Jeju-do_%286387785543%29.jpg/960px-KOCIS_Halla_Mountain_in_Jeju-do_%286387785543%29.jpg" alt="철쭉이 핀 한라산">
+          <span class="credit">Korea.net / KOCIS · CC BY-SA 2.0</span>
+          <div class="txt"><div class="tag">한국의 산 · 제주</div><h4>한라산</h4><p>백록담 1,947m</p></div>
+        </a>
+        <a class="scene wide reveal" href="https://commons.wikimedia.org/wiki/File:Lake_Ala_Kul_Trek_(Kyrgyzstan,_August_2019)_-_76_(50565164118).jpg" target="_blank" rel="noopener">
+          <img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_76_%2850565164118%29.jpg/1280px-Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_76_%2850565164118%29.jpg" alt="알라쿨 고개로 이어지는 능선 길">
+          <span class="credit">Bruno Rijsman · CC BY-SA 2.0</span>
+          <div class="txt"><div class="tag">신혼여행 · 키르기스스탄</div><h4>알라쿨 패스</h4><p>2박 3일 산행, 하산은 말을 타고</p></div>
+        </a>
+        <a class="scene wide reveal" href="https://commons.wikimedia.org/wiki/File:Lake_Issyk-Kul,_Kyrgyzstan.jpg" target="_blank" rel="noopener">
+          <img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Lake_Issyk-Kul%2C_Kyrgyzstan.jpg/1280px-Lake_Issyk-Kul%2C_Kyrgyzstan.jpg" alt="설산 아래 이식쿨 호수">
+          <span class="credit">Bgag · CC0</span>
+          <div class="txt"><div class="tag">신혼여행 · 키르기스스탄</div><h4>이식쿨 호수</h4><p>둘이 함께 저은 카약</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 연락 ================= -->
+  <section class="block contact" id="contact" style="background:var(--night);border-top:1px solid rgba(245,239,228,.08)">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker" style="color:#d9b483">CONTACT</div>
+        <p class="virtues" style="margin-top:22px">이곳에 방문하신 모든 분들에게<br>평안이 함께하길 바랍니다</p>
+        <p class="lead">가구가 필요할 때, 집에 손볼 곳이 생겼을 때, 나무를 배워 보고 싶을 때.<br>편하게 연락 주세요.</p>
+      </div>
+      <div class="contact-grid reveal">
+        <a class="c-item" href="tel:01096765518">
+          <div class="lbl">전화</div>
+          <div class="val">010-9676-5518</div>
+          <div class="hint">제작 · 수리 · 교육 문의</div>
+        </a>
+        <a class="c-item" href="mailto:park901019@naver.com">
+          <div class="lbl">이메일</div>
+          <div class="val">park901019@naver.com</div>
+          <div class="hint">사진과 치수를 보내 주시면 좋아요</div>
+        </a>
+        <div class="c-item">
+          <div class="lbl">공방</div>
+          <div class="val">경기도 양평</div>
+          <div class="hint">방문은 미리 연락 후 안내해 드려요</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="who">산과 메밀 목공방 · 목수 산 · 총괄 메밀</p>
+  <h4>사진 출처 · 모두 Wikimedia Commons</h4>
+  <ol>
+    <li>한라산 일출 · <a href="https://commons.wikimedia.org/wiki/File:Hallasan_Sunrise_01.jpg" target="_blank" rel="noopener">Hallasan Sunrise 01</a> — 제주영상문화산업진흥원, 공공누리 제1유형</li>
+    <li>주먹장 짜임 · <a href="https://commons.wikimedia.org/wiki/File:Finished_dovetail.jpg" target="_blank" rel="noopener">Finished dovetail</a> — Emhoo, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+    <li>원목 의자 · <a href="https://commons.wikimedia.org/wiki/File:Adolf_Loos,_%C5%BEidle,_1904.jpg" target="_blank" rel="noopener">Adolf Loos, židle, 1904</a> — Moravská galerie, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>그무개 · <a href="https://commons.wikimedia.org/wiki/File:Graminho_Marking_gauger.jpg" target="_blank" rel="noopener">Graminho Marking gauger</a> — Conrado Secassi, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>나뭇결 · <a href="https://commons.wikimedia.org/wiki/File:Adolf_Loos_-_Bridge_Club_-_Holzvert%C3%A4felung.JPG" target="_blank" rel="noopener">Bridge Club – Holzvertäfelung</a> — C. Cossa, <a href="https://creativecommons.org/licenses/by-sa/3.0/at/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0 AT</a></li>
+    <li>설악산 · <a href="https://commons.wikimedia.org/wiki/File:Dinosaur_Ridge_of_Seoraksan.jpg" target="_blank" rel="noopener">Dinosaur Ridge of Seoraksan</a> — Taewangkorea, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>금강산 · <a href="https://commons.wikimedia.org/wiki/File:0426_-_Nordkorea_2015_-_Kumgang_Gebirge_-_Kuryong_Fasserfall_(22961682305).jpg" target="_blank" rel="noopener">Kumgang Gebirge 0426</a> — Uwe Brodrecht, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+    <li>한라산 · <a href="https://commons.wikimedia.org/wiki/File:KOCIS_Halla_Mountain_in_Jeju-do_(6387785543).jpg" target="_blank" rel="noopener">Halla Mountain in Jeju-do</a> — Korea.net / KOCIS, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+    <li>알라쿨 패스 · <a href="https://commons.wikimedia.org/wiki/File:Ala-K%C3%B6l.jpg" target="_blank" rel="noopener">Ala-Köl</a> — Ondřej Žváček, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
+    <li>알라쿨 패스 · <a href="https://commons.wikimedia.org/wiki/File:Lake_Ala_Kul_Trek_(Kyrgyzstan,_August_2019)_-_76_(50565164118).jpg" target="_blank" rel="noopener">Lake Ala Kul Trek 76</a> — Bruno Rijsman, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+    <li>이식쿨 호수 · <a href="https://commons.wikimedia.org/wiki/File:Issyk_Kul_Lake,_Issyk_Kul_region,_Kyrgyzstan.jpg" target="_blank" rel="noopener">Issyk Kul Lake</a> — Vilya Shoni, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>이식쿨 호수 · <a href="https://commons.wikimedia.org/wiki/File:Lake_Issyk-Kul,_Kyrgyzstan.jpg" target="_blank" rel="noopener">Lake Issyk-Kul</a> — Bgag, CC0</li>
+  </ol>
+  <p style="margin-top:20px">풍경과 공구 사진은 참고용 자료 사진이며, 원본을 축소해 사용했습니다.</p>
+</footer>
+
+<script>
+  /* 작업대 문의함이 여는 주소(#/contact)도 해당 부분으로 */
+  if (/^#\//.test(location.hash)) { var t = document.getElementById(location.hash.slice(2)); if (t) addEventListener('load', function () { t.scrollIntoView(); }); }
+  // 작품 사진: works 폴더에 rack.jpg / seoan.jpg / stool.jpg 를 넣으면 자동으로 표시
+  document.querySelectorAll('.work[data-photo]').forEach(w => {
+    const img = new Image();
+    img.alt = w.querySelector('h3').textContent;
+    img.onload = () => { w.querySelector('.frame').prepend(img); w.classList.add('has-photo'); };
+    img.src = w.dataset.photo;
+  });
+  // 사진이 없는 동안에는 나뭇결 사진을 배경으로
+  const grain = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Adolf_Loos_-_Bridge_Club_-_Holzvert%C3%A4felung.JPG/960px-Adolf_Loos_-_Bridge_Club_-_Holzvert%C3%A4felung.JPG";
+  document.querySelectorAll('.work .frame').forEach(f => f.style.backgroundImage = `url('${grain}')`);
+
+  // 내비 상태, 패럴랙스
+  const nav = document.getElementById('nav');
+  const links = [...nav.querySelectorAll('ul a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bgs = [...document.querySelectorAll('[data-parallax]')];
+  function onScroll() {
+    const y = scrollY, h = innerHeight;
+    nav.classList.toggle('solid', y > h * 0.6);
+    let cur = null;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top - h * 0.4 <= 0) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+    if (!reduce) for (const bg of bgs) {
+      const r = bg.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > h) continue;
+      bg.style.transform = `translate3d(0, ${((r.top + r.height / 2 - h / 2) / h) * -8}%, 0)`;
+    }
+  }
+  addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // 나타나기
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
