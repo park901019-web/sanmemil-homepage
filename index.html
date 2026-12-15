@@ -176,7 +176,11 @@
   .ask label { display: block; font-size: 13px; color: var(--ink-dim); letter-spacing: .04em; }
   .ask label i { color: #d9b483; font-style: normal; }
   .ask input:not([type=checkbox]), .ask select, .ask textarea { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; font-size: 15px; color: var(--ink); background: rgba(245,239,228,.05); border: 1px solid rgba(245,239,228,.2); border-radius: 3px; }
-  .ask select option { color: #222; }
+  .ask input:not([type=checkbox]), .ask select { height: 52px; }
+  .ask select { line-height: normal; padding: 0 40px 0 12px; -webkit-appearance: none; appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f5efe4' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center; }
+  .ask select option { color: #222; background: #fff; }
   .ask input:focus, .ask select:focus, .ask textarea:focus { outline: none; border-color: #d9b483; }
   .ask .agree { display: flex; gap: 10px; align-items: flex-start; line-height: 1.6; color: var(--ink-faint); }
   .ask .agree input { margin-top: 5px; accent-color: #d9b483; }
