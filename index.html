@@ -168,6 +168,23 @@
   .c-item .val { font-family: var(--serif); font-weight: 500; font-size: 21px; margin-top: 10px; word-break: break-all; }
   .c-item .hint { font-size: 13px; color: var(--ink-faint); margin-top: 6px; }
 
+  .ask { margin: 72px auto 0; max-width: 760px; text-align: left; padding: 40px clamp(20px, 4vw, 44px) 44px; border: 1px solid rgba(245,239,228,.16); border-radius: 3px; }
+  .ask h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; }
+  .ask-lead { margin-top: 6px; font-size: 14px; color: var(--ink-faint); }
+  .ask-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin-top: 26px; }
+  .ask-grid .wide { grid-column: 1 / -1; }
+  .ask label { display: block; font-size: 13px; color: var(--ink-dim); letter-spacing: .04em; }
+  .ask label i { color: #d9b483; font-style: normal; }
+  .ask input:not([type=checkbox]), .ask select, .ask textarea { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; font-size: 15px; color: var(--ink); background: rgba(245,239,228,.05); border: 1px solid rgba(245,239,228,.2); border-radius: 3px; }
+  .ask select option { color: #222; }
+  .ask input:focus, .ask select:focus, .ask textarea:focus { outline: none; border-color: #d9b483; }
+  .ask .agree { display: flex; gap: 10px; align-items: flex-start; line-height: 1.6; color: var(--ink-faint); }
+  .ask .agree input { margin-top: 5px; accent-color: #d9b483; }
+  .ask button { margin-top: 18px; font: inherit; font-size: 15px; letter-spacing: .1em; color: var(--night); background: #d9b483; border: 0; border-radius: 3px; padding: 12px 30px; cursor: pointer; }
+  .ask button:disabled { opacity: .5; cursor: default; }
+  .ask-msg { margin-top: 14px; min-height: 1.6em; font-size: 14px; color: #d9b483; }
+  .ask-msg.err { color: #f0a090; }
+  @media (max-width: 640px) { .ask-grid { grid-template-columns: 1fr; } }
   footer { padding: 48px clamp(20px, 6vw, 96px) 64px; border-top: 1px solid rgba(245,239,228,.1); font-size: 12px; color: var(--ink-faint); }
   footer .who { font-family: var(--serif); font-size: 14px; color: var(--ink-dim); margin-bottom: 30px; }
   footer h4 { font-size: 11px; letter-spacing: .3em; font-weight: 500; margin-bottom: 14px; color: var(--ink-dim); }
@@ -463,6 +480,23 @@
           <div class="hint">방문은 미리 연락 후 안내해 드려요</div>
         </div>
       </div>
+
+      <form class="ask reveal" id="ask" novalidate>
+        <h3>문의 남기기</h3>
+        <p class="ask-lead">남겨 주신 문의는 산과 메밀만 볼 수 있어요. 하루 안에 연락드릴게요.</p>
+        <div class="ask-grid">
+          <label>이름 <i>*</i><input name="name" maxlength="40" autocomplete="name" placeholder="홍길동"></label>
+          <label>연락처 <i>*</i><input name="contact" maxlength="80" autocomplete="tel" placeholder="전화번호 또는 이메일"></label>
+          <label>사시는 곳<input name="area" maxlength="60" placeholder="예: 양평 양서면"></label>
+          <label>무엇이 필요하세요?
+            <select name="kind"><option>제작 가구</option><option>집수리</option><option>목공 교육</option><option>기타</option></select>
+          </label>
+          <label class="wide">내용 <i>*</i><textarea name="message" maxlength="2000" rows="5" placeholder="만들고 싶은 가구, 놓을 자리 크기, 원하는 때 등을 편하게 적어 주세요."></textarea></label>
+          <label class="wide agree"><input type="checkbox" name="agreed"> 문의에 답하기 위해 이름 · 연락처 · 사시는 곳을 받는 데 동의합니다. 답변이 끝나면 지웁니다. <i>*</i></label>
+        </div>
+        <p class="ask-msg" role="status"></p>
+        <button type="submit">문의 보내기</button>
+      </form>
     </div>
   </section>
 </main>
@@ -488,6 +522,27 @@
 </footer>
 
 <script>
+  /* 문의 남기기 — 수파베이스 inquiries 표에 「넣기」만 합니다(공개 키로는 읽을 수 없음, 작업대 주인만 읽음) */
+  (function () {
+    var f = document.getElementById('ask'); if (!f) return;
+    var URL = 'https://kvgcfhjriuqxmagpqluw.supabase.co/rest/v1/inquiries', KEY = 'sb_publishable_gRfLopzzuF-9qDOng3-WbQ_1qOW2NNS';
+    var msg = f.querySelector('.ask-msg'), btn = f.querySelector('button');
+    function say(t, bad) { msg.textContent = t; msg.className = 'ask-msg' + (bad ? ' err' : ''); }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var el = f.elements, d = { name: el.name.value.trim(), contact: el.contact.value.trim(), area: el.area.value.trim() || null, kind: el.kind.value, message: el.message.value.trim(), agreed: el.agreed.checked };
+      if (!d.name) return say('이름을 적어 주세요.', true);
+      if (d.contact.length < 5) return say('연락받으실 전화번호나 이메일을 적어 주세요.', true);
+      if (!d.message) return say('문의 내용을 적어 주세요.', true);
+      if (!d.agreed) return say('개인정보 받는 데 동의해 주셔야 보낼 수 있어요.', true);
+      btn.disabled = true; say('보내는 중…');
+      fetch(URL, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(d) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); f.reset(); say('잘 받았어요. 하루 안에 연락드릴게요. 감사합니다!'); })
+        .catch(function () { say('보내지 못했어요. 잠시 뒤 다시 해 주시거나 전화(010-9676-5518)로 연락 주세요.', true); })
+        .then(function () { btn.disabled = false; });
+    });
+  })();
+
   /* 작업대 문의함이 여는 주소(#/contact)도 해당 부분으로 */
   if (/^#\//.test(location.hash)) { var t = document.getElementById(location.hash.slice(2)); if (t) addEventListener('load', function () { t.scrollIntoView(); }); }
   // 작품 사진: works 폴더에 rack.jpg / seoan.jpg / stool.jpg 를 넣으면 자동으로 표시
